@@ -1,0 +1,225 @@
+import { Brief, Campaign, Creative, Task, User } from '../types';
+
+export const users: User[] = [
+  {
+    id: 'u1',
+    name: 'Sarah Johnson',
+    role: 'brand_manager',
+    avatar: 'https://randomuser.me/api/portraits/women/44.jpg',
+  },
+  {
+    id: 'u2',
+    name: 'David Chen',
+    role: 'designer',
+    avatar: 'https://randomuser.me/api/portraits/men/32.jpg',
+  },
+  {
+    id: 'u3',
+    name: 'Alex Rivera',
+    role: 'copywriter',
+    avatar: 'https://randomuser.me/api/portraits/women/68.jpg',
+  },
+  {
+    id: 'u4',
+    name: 'Michael Wong',
+    role: 'analyst',
+    avatar: 'https://randomuser.me/api/portraits/men/75.jpg',
+  },
+  {
+    id: 'u5',
+    name: 'Jessica Park',
+    role: 'store_ops',
+    avatar: 'https://randomuser.me/api/portraits/women/32.jpg',
+  },
+];
+
+export const briefs: Brief[] = [
+  {
+    id: 'b1',
+    title: 'Back to School Campaign 2025',
+    description: 'A new campaign targeting parents and students with school essentials and tech products.',
+    campaignGoals: 'Increase store traffic by 15% and online sales by 20% during the back-to-school season.',
+    targetAudience: 'Parents with school-aged children (K-12) and college students',
+    timeline: {
+      startDate: '2025-07-15',
+      endDate: '2025-09-01',
+    },
+    status: 'in_progress',
+    createdBy: 'u1',
+    assignedTo: ['u2', 'u3', 'u4'],
+    createdAt: '2025-06-01T10:30:00Z',
+    updatedAt: '2025-06-15T14:45:00Z',
+  },
+  {
+    id: 'b2',
+    title: 'Summer Home Collection Launch',
+    description: 'New home decor collection for summer featuring bright colors and outdoor living items.',
+    campaignGoals: 'Launch new collection with 25% sell-through in first month. Generate social media engagement.',
+    targetAudience: 'Home decor enthusiasts, ages 25-45, focus on homeowners',
+    timeline: {
+      startDate: '2025-05-01',
+      endDate: '2025-06-30',
+    },
+    status: 'review',
+    createdBy: 'u1',
+    assignedTo: ['u2', 'u3', 'u5'],
+    createdAt: '2025-03-15T09:20:00Z',
+    updatedAt: '2025-04-10T11:35:00Z',
+  },
+  {
+    id: 'b3',
+    title: 'Holiday Gift Guide 2025',
+    description: 'Annual holiday gift guide featuring top picks across all departments.',
+    campaignGoals: 'Drive holiday sales with curated gift selections. Increase app downloads by 10%.',
+    targetAudience: 'Gift buyers across all demographics, loyalty members',
+    timeline: {
+      startDate: '2025-11-15',
+      endDate: '2025-12-24',
+    },
+    status: 'draft',
+    createdBy: 'u1',
+    assignedTo: ['u2', 'u3', 'u4'],
+    createdAt: '2025-08-20T15:10:00Z',
+    updatedAt: '2025-08-20T15:10:00Z',
+  },
+];
+
+export const tasks: Task[] = [
+  {
+    id: 't1',
+    briefId: 'b1',
+    title: 'Create social media copy for Instagram',
+    description: 'Write 5 caption options for Back to School Instagram posts.',
+    assignedTo: 'u3',
+    dueDate: '2025-06-20T00:00:00Z',
+    status: 'in_progress',
+    priority: 'high',
+    type: 'copy',
+  },
+  {
+    id: 't2',
+    briefId: 'b1',
+    title: 'Design hero images for email campaign',
+    description: 'Design 3 different hero banner options for the email campaign following brand guidelines.',
+    assignedTo: 'u2',
+    dueDate: '2025-06-22T00:00:00Z',
+    status: 'to_do',
+    priority: 'medium',
+    type: 'design',
+  },
+  {
+    id: 't3',
+    briefId: 'b1',
+    title: 'Get legal approval for campaign language',
+    description: 'Submit copy for legal review and make necessary adjustments.',
+    assignedTo: 'u1',
+    dueDate: '2025-06-25T00:00:00Z',
+    status: 'to_do',
+    priority: 'high',
+    type: 'approval',
+  },
+  {
+    id: 't4',
+    briefId: 'b2',
+    title: 'Create product photography brief',
+    description: 'Prepare detailed brief for studio photography of summer home collection items.',
+    assignedTo: 'u2',
+    dueDate: '2025-04-15T00:00:00Z',
+    status: 'done',
+    priority: 'high',
+    type: 'design',
+  },
+  {
+    id: 't5',
+    briefId: 'b2',
+    title: 'Prepare store display guidelines',
+    description: 'Create guide for in-store display of Summer Home Collection.',
+    assignedTo: 'u5',
+    dueDate: '2025-04-20T00:00:00Z',
+    status: 'review',
+    priority: 'medium',
+    type: 'other',
+  },
+];
+
+export const creatives: Creative[] = [
+  {
+    id: 'c1',
+    briefId: 'b1',
+    title: 'Back to School Instagram Post 1',
+    type: 'social',
+    content: 'Gear up for success! Our tech essentials make learning a breeze. #BackToSchool #TargetFinds',
+    previewUrl: 'https://images.pexels.com/photos/4260477/pexels-photo-4260477.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    status: 'review',
+    feedback: [
+      {
+        id: 'f1',
+        userId: 'u1',
+        comment: 'Love the message! Can we add something about our exclusive brands?',
+        timestamp: '2025-06-16T14:30:00Z',
+      },
+    ],
+    createdBy: 'u3',
+    createdAt: '2025-06-15T11:20:00Z',
+    updatedAt: '2025-06-16T14:30:00Z',
+  },
+  {
+    id: 'c2',
+    briefId: 'b1',
+    title: 'Back to School Email Banner',
+    type: 'email',
+    content: 'School Essentials at Unbeatable Prices',
+    previewUrl: 'https://images.pexels.com/photos/5905700/pexels-photo-5905700.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940',
+    status: 'draft',
+    feedback: [],
+    createdBy: 'u2',
+    createdAt: '2025-06-16T09:45:00Z',
+    updatedAt: '2025-06-16T09:45:00Z',
+  },
+];
+
+export const campaigns: Campaign[] = [
+  {
+    id: 'cam1',
+    name: 'Back to School 2025',
+    briefId: 'b1',
+    channels: [
+      {
+        id: 'ch1',
+        name: 'Instagram',
+        type: 'social',
+        metrics: {
+          impressions: 450000,
+          engagement: 32000,
+          clicks: 28000,
+          conversions: 4500,
+          roi: 3.2,
+        },
+      },
+      {
+        id: 'ch2',
+        name: 'Email Newsletter',
+        type: 'email',
+        metrics: {
+          impressions: 220000,
+          clicks: 35000,
+          conversions: 5200,
+          roi: 4.1,
+        },
+      },
+      {
+        id: 'ch3',
+        name: 'In-store Displays',
+        type: 'instore',
+        metrics: {
+          impressions: 180000,
+          conversions: 22000,
+          roi: 3.8,
+        },
+      },
+    ],
+    status: 'in_progress',
+    startDate: '2025-07-15',
+    endDate: '2025-09-01',
+  },
+];
